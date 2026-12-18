@@ -88,6 +88,13 @@
       if (t.route.mapLabels[key]) el.textContent = t.route.mapLabels[key];
     });
 
+    document.querySelectorAll("[data-bp-label]").forEach((el) => {
+      const key = el.getAttribute("data-bp-label");
+      if (t.campus.bpLabels && t.campus.bpLabels[key]) {
+        el.textContent = t.campus.bpLabels[key];
+      }
+    });
+
     t.route.stages.forEach((st, idx) => {
       const shortEl = document.querySelector(`[data-stage-short="${idx}"]`);
       const durEl = document.querySelector(`[data-stage-dur="${idx}"]`);
