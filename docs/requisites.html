@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карточка реквизитов — ОсОО «ТПК Курсинвест»</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 18mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px 0;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #1E3A5F;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+    }
+    .sub {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1E3A5F;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      color: #1E3A5F;
+      background: #F8FAFC;
+      white-space: nowrap;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #CBD5E1;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      background: #1E3A5F;
+      color: #FFFFFF;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 12px;
+    }
+    td {
+      padding: 8px 12px;
+      border-top: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+    td.label {
+      width: 39%;
+      font-weight: 600;
+      color: #334155;
+      border-right: 1px solid #E2E8F0;
+    }
+    td.value {
+      font-weight: 500;
+      color: #0F172A;
+    }
+    td.mono {
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      letter-spacing: 0.01em;
+    }
+    tr.todo td {
+      background: #FFFBEB;
+    }
+    .pill-todo {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #B45309;
+      border: 1px dashed #D97706;
+      background: #FEF3C7;
+      padding: 1px 7px;
+      border-radius: 3px;
+    }
+    .note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border-left: 3px solid #1E3A5F;
+      font-size: 11.5px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top-bar">
+      <div>
+        <div class="eyebrow">Кыргызская Республика</div>
+        <h1>Карточка реквизитов</h1>
+        <div class="sub">ОсОО «ТПК Курсинвест» · Проект KURS HUB</div>
+      </div>
+      <div class="badge">KURS HUB</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Параметр</th>
+          <th>Значение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">Полное наименование</td>
+          <td class="value">Общество с ограниченной ответственностью «ТПК Курсинвест»</td>
+        </tr>
+        <tr>
+          <td class="label">Сокращённое наименование</td>
+          <td class="value">ОсОО «ТПК Курсинвест»</td>
+        </tr>
+        <tr>
+          <td class="label">Юрисдикция</td>
+          <td class="value">Кыргызская Республика</td>
+        </tr>
+        <tr>
+          <td class="label">ИНН (РФ / КИО)</td>
+          <td class="value mono">9909786099</td>
+        </tr>
+        <tr class="todo">
+          <td class="label">ИНН (Кыргызская Республика)</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr class="todo">
+          <td class="label">Код ГНИ / Налоговый орган</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr class="todo">
+          <td class="label">Регистрационный номер СФ</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr class="todo">
+          <td class="label">ОКПО</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr class="todo">
+          <td class="label">Юридический адрес (КР)</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr class="todo">
+          <td class="label">Телефон / Контактный email</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr>
+          <td class="label">Банк получателя (RUB, РФ)</td>
+          <td class="value">ПАО «БАНК УРАЛСИБ»</td>
+        </tr>
+        <tr>
+          <td class="label">БИК (РФ)</td>
+          <td class="value mono">045004725</td>
+        </tr>
+        <tr>
+          <td class="label">Корреспондентский счёт (РФ)</td>
+          <td class="value mono">30101810400000000725</td>
+        </tr>
+        <tr>
+          <td class="label">Расчётный счёт (RUB, РФ)</td>
+          <td class="value mono">40807810532170000004</td>
+        </tr>
+        <tr class="todo">
+          <td class="label">Банк получателя (КР)</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr class="todo">
+          <td class="label">БИК (КР)</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr class="todo">
+          <td class="label">Расчётный счёт в КР (KGS / USD)</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+        <tr class="todo">
+          <td class="label">Руководитель (Ф.И.О., должность, основание полномочий)</td>
+          <td class="value"><span class="pill-todo">[Заполнить]</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      Примечание: поля со статусом <strong>[Заполнить]</strong> требуют внесения регистрационных и банковских данных Кыргызской Республики перед отправкой контрагентам.
+    </div>
+  </div>
+</body>
+</html>

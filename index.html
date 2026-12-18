@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KURS HUB — Автомобильный хаб на границе Казахстан — Россия | ОсОО «ТПК Курсинвест»</title>
+  <meta name="description" content="СВХ и автомобильный хаб на 1 000–3 000 автомобилей у перехода Таскала — Озинки.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark" aria-label="KURS HUB">KURS HUB</a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#route" data-i18n="nav.route">Маршрут</a>
+        <a href="#campus" data-i18n="nav.campus">Терминал</a>
+        <a href="#model" data-i18n="nav.model">Сделка</a>
+        <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="ru">RU</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- FULLSCREEN HERO -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-hub.png" alt="">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-main">
+          <h1 class="hero-title" data-i18n="hero.title">Автомобильный хаб на границе Казахстан — Россия</h1>
+          <p class="hero-lead" data-i18n="hero.lead"></p>
+          <div class="hero-actions">
+            <a href="#route" class="btn btn-light" data-i18n="hero.ctaPrimary">Изучить маршрут</a>
+            <a href="#contacts" class="btn btn-ghost" data-i18n="hero.ctaSecondary">Связаться</a>
+          </div>
+        </div>
+
+        <div class="hero-specs">
+          <div class="spec-item">
+            <div class="spec-val" data-spec-val="0">2–3 дня</div>
+            <div class="spec-label" data-spec-label="0">до Москвы из наличия</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val" data-spec-val="1">3 000</div>
+            <div class="spec-label" data-spec-label="1">автомобилей на СВХ</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val" data-spec-val="2">15</div>
+            <div class="spec-label" data-spec-label="2">офисов в аренду</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val" data-spec-val="3">Таскала — Озинки</div>
+            <div class="spec-label" data-spec-label="3">переход КЗ — РФ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRAST COMPARISON (LIGHT ARCHITECTURAL) -->
+    <section class="section-light compare-section">
+      <div class="container">
+        <h2 class="section-title-dark" data-i18n="compare.title">Почему автосалоны переходят на отгрузку с хаба</h2>
+
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="compare-kicker" data-i18n="compare.stdLabel">Стандартная поставка под заказ</div>
+            <div class="compare-num" data-i18n="compare.stdValue">38–45 дней</div>
+            <p class="compare-desc" data-i18n="compare.stdDesc"></p>
+          </div>
+
+          <div class="compare-col is-hub">
+            <div class="compare-kicker" data-i18n="compare.hubLabel">Из наличия на KURS HUB</div>
+            <div class="compare-num accent-red" data-i18n="compare.hubValue">2–3 дня</div>
+            <p class="compare-desc" data-i18n="compare.hubDesc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COCKPIT ROUTE NAVIGATOR (DARK OBSIDIAN) -->
+    <section id="route" class="section-dark route-section">
+      <div class="container">
+        <div class="route-header">
+          <h2 class="section-title-light" data-i18n="route.title">Логистика маршрута</h2>
+          <div class="route-controls">
+            <div class="mode-switch" role="group" aria-label="Route mode">
+              <button type="button" class="mode-btn is-active" id="modeFullBtn" data-mode="full" data-i18n="route.modeFull">Весь путь</button>
+              <button type="button" class="mode-btn" id="modeHubBtn" data-mode="hub" data-i18n="route.modeHub">Из наличия хаба</button>
+            </div>
+            <button type="button" class="ctrl-btn" id="replayBtn" data-i18n="route.replay">Сначала</button>
+            <button type="button" class="ctrl-btn" id="cameraBtn" data-i18n="route.followCar">Следить за авто</button>
+          </div>
+        </div>
+
+        <div class="cockpit-frame">
+          <svg id="routeSvg" viewBox="0 0 920 430" role="img" aria-label="Навигация маршрута Китай — Казахстан — Россия">
+            <defs>
+              <pattern id="cockpitGrid" width="46" height="46" patternUnits="userSpaceOnUse">
+                <path d="M 46 0 L 0 0 0 46" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+              </pattern>
+              <filter id="glowRed" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <rect x="0" y="0" width="920" height="430" fill="#0B0D11"/>
+            <rect x="0" y="0" width="920" height="430" fill="url(#cockpitGrid)"/>
+
+            <path d="M 0,0 L 920,0 L 920,145 L 750,165 L 650,150 L 560,185 L 470,170 L 365,205 L 270,205 L 185,235 L 120,268 L 55,262 L 0,235 Z"
+                  fill="#101319" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <path d="M 120,268 L 185,235 L 270,205 L 365,205 L 470,170 L 560,185 L 650,150 L 680,220 L 635,295 L 580,335 L 445,355 L 310,340 L 215,355 L 155,320 Z"
+                  fill="#141821" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+            <path d="M 650,150 L 750,165 L 920,145 L 920,430 L 605,430 L 580,335 L 635,295 L 680,220 Z"
+                  fill="#101319" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <path d="M 92,325 C 115,302 155,312 160,346 C 165,385 142,422 114,424 C 82,424 72,370 92,325 Z"
+                  fill="#0D1624" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+
+            <text x="115" y="68" class="cockpit-country" data-map-label="russia">РОССИЯ</text>
+            <text x="415" y="288" class="cockpit-country" data-map-label="kazakhstan">КАЗАХСТАН</text>
+            <text x="775" y="255" class="cockpit-country" data-map-label="china">КИТАЙ</text>
+            <text x="118" y="378" class="cockpit-water" data-map-label="caspian">Каспийское море</text>
+
+            <path d="M 825,355 C 755,335 685,316 615,288 C 500,245 360,240 245,218 C 192,192 140,142 96,96"
+                  fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3" stroke-linecap="round"/>
+
+            <path id="seg0" class="route-seg" d="M 825,355 C 755,335 685,316 615,288" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+            <path id="seg1" class="route-seg" d="M 615,288 C 590,278 568,270 540,262" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+            <path id="seg2" class="route-seg" d="M 540,262 C 442,240 335,235 245,218" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+            <path id="seg3" class="route-seg" d="M 245,218 C 192,192 140,142 96,96" fill="none" stroke="#D13426" stroke-width="4" stroke-linecap="round" filter="url(#glowRed)"/>
+
+            <path id="motionPath" d="M 825,355 C 755,335 685,316 615,288 C 590,278 568,270 540,262 C 442,240 335,235 245,218 C 192,192 140,142 96,96"
+                  fill="none" stroke="none"/>
+
+            <g class="map-node" data-stage="0" transform="translate(825, 355)">
+              <circle r="5.5" fill="#0B0D11" stroke="#E2E8F0" stroke-width="2.5"/>
+              <text x="-6" y="24" text-anchor="end" class="cockpit-node-label" data-map-label="inlandChina">Глубина Китая</text>
+            </g>
+
+            <g class="map-node" data-stage="1" transform="translate(578, 275)">
+              <circle r="6" fill="#0B0D11" stroke="#E2E8F0" stroke-width="2.5"/>
+              <text x="6" y="-20" text-anchor="middle" class="cockpit-node-label" data-map-label="khorgos">Хоргос / Нур Жолы</text>
+            </g>
+
+            <g class="map-node" data-stage="2" transform="translate(245, 218)">
+              <circle r="13" fill="#D13426" fill-opacity="0.22"/>
+              <circle r="7" fill="#D13426" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="28" text-anchor="middle" class="cockpit-node-hub" data-map-label="hub">KURS HUB</text>
+            </g>
+
+            <g class="map-node" data-stage="3" transform="translate(96, 96)">
+              <circle r="6.5" fill="#FFFFFF" stroke="#D13426" stroke-width="2.5"/>
+              <text x="14" y="5" text-anchor="start" class="cockpit-node-label is-strong" data-map-label="moscow">Москва</text>
+            </g>
+
+            <g id="carMarker" transform="translate(825, 355)">
+              <circle r="11" fill="#FFFFFF" fill-opacity="0.14"/>
+              <rect x="-10" y="-5" width="20" height="10" rx="3" fill="#F8FAFC" stroke="#08090B" stroke-width="1.2"/>
+              <circle cx="7.5" cy="-3" r="1.2" fill="#D13426"/>
+              <circle cx="7.5" cy="3" r="1.2" fill="#D13426"/>
+            </g>
+          </svg>
+
+          <div class="cockpit-progress">
+            <span class="prog-status" id="progressStatus">Перегон партии до Хоргоса</span>
+            <div class="prog-track">
+              <div class="prog-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stages-bar" role="tablist" aria-label="Route stages">
+          <button type="button" class="stage-item is-active" data-stage="0" role="tab" aria-selected="true">
+            <span class="st-num">01</span>
+            <span class="st-name" data-stage-short="0">Китай</span>
+            <span class="st-dur" data-stage-dur="0">10–14 дней</span>
+          </button>
+          <button type="button" class="stage-item" data-stage="1" role="tab" aria-selected="false">
+            <span class="st-num">02</span>
+            <span class="st-name" data-stage-short="1">Переход</span>
+            <span class="st-dur" data-stage-dur="1">7 / ≈25 дней</span>
+          </button>
+          <button type="button" class="stage-item" data-stage="2" role="tab" aria-selected="false">
+            <span class="st-num">03</span>
+            <span class="st-name" data-stage-short="2">Хаб</span>
+            <span class="st-dur" data-stage-dur="2">4–5 дней</span>
+          </button>
+          <button type="button" class="stage-item is-hub-stage" data-stage="3" role="tab" aria-selected="false">
+            <span class="st-num">04</span>
+            <span class="st-name" data-stage-short="3">Москва</span>
+            <span class="st-dur" data-stage-dur="3">2–3 дня</span>
+          </button>
+        </div>
+
+        <div class="stage-readout">
+          <div class="readout-left">
+            <span class="readout-tag" id="detailTag">До заказа покупателя</span>
+            <h3 class="readout-title" id="detailTitle">Из глубины Китая до Хоргоса</h3>
+          </div>
+          <p class="readout-desc" id="detailDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VECTOR CAD TERMINAL BLUEPRINT -->
+    <section id="campus" class="section-dark campus-section">
+      <div class="container">
+        <div class="campus-head">
+          <div>
+            <h2 class="section-title-light" data-i18n="campus.title">Схема терминала KURS HUB</h2>
+            <p class="campus-sub" data-i18n="campus.subtitle">Интерактивный генеральный план территории у перехода Таскала — Озинки. Выберите сектор для детального осмотра.</p>
+          </div>
+          <div class="campus-tools">
+            <button type="button" class="ctrl-btn" id="zoneOverviewBtn" data-i18n="campus.overviewBtn">Общий план</button>
+            <button type="button" class="ctrl-btn" id="openFullscreenBtn" data-i18n="campus.fullscreenBtn">Во весь экран</button>
+          </div>
+        </div>
+
+        <div class="masterplan-stage">
+          <div class="blueprint-viewport">
+            <svg id="blueprintSvg" viewBox="0 0 1000 620" role="img" aria-label="Архитектурная схема терминала KURS HUB">
+              <defs>
+                <pattern id="bpGridMinor" width="25" height="25" patternUnits="userSpaceOnUse">
+                  <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="0.8"/>
+                </pattern>
+                <pattern id="bpGridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+                  <rect width="100" height="100" fill="url(#bpGridMinor)"/>
+                  <path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                </pattern>
+                <pattern id="carStalls" width="18" height="30" patternUnits="userSpaceOnUse">
+                  <rect x="2" y="3" width="14" height="24" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+                  <rect x="4" y="6" width="10" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+                </pattern>
+              </defs>
+
+              <!-- Blueprint Base -->
+              <rect x="0" y="0" width="1000" height="620" fill="#090B0F"/>
+              <rect x="0" y="0" width="1000" height="620" fill="url(#bpGridMajor)"/>
+
+              <!-- Terminal Perimeter Fence -->
+              <rect x="42" y="36" width="916" height="482" rx="4" fill="#0D1016" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="8 4"/>
+
+              <!-- Internal Dual-Lane Transit Roads -->
+              <path d="M 60,195 L 555,195 M 60,342 L 938,342 M 310,48 L 310,342 M 555,48 L 555,518 M 740,342 L 740,518"
+                    fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="22"/>
+              <path d="M 60,195 L 555,195 M 60,342 L 938,342 M 310,48 L 310,342 M 555,48 L 555,518 M 740,342 L 740,518"
+                    fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="6 6"/>
+
+              <!-- Highway Bottom -->
+              <rect x="0" y="544" width="1000" height="44" fill="#12161F"/>
+              <line x1="0" y1="544" x2="1000" y2="544" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+              <line x1="0" y1="566" x2="1000" y2="566" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="14 10"/>
+              <line x1="0" y1="588" x2="1000" y2="588" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+              <text x="64" y="571" class="bp-road-label">← РФ · ОЗИНКИ</text>
+              <text x="936" y="571" text-anchor="end" class="bp-road-label">КЗ · ТАСКАЛА →</text>
+
+              <!-- ZONE 01: SVH PARKING SECTORS -->
+              <g class="bp-zone" data-zone="0">
+                <rect x="56" y="50" width="500" height="284" rx="3" class="bp-zone-box"/>
+                <!-- Sector A1 -->
+                <rect x="70" y="64" width="224" height="114" fill="url(#carStalls)" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/>
+                <text x="78" y="80" class="bp-sector-tag">SECTOR A1</text>
+                <!-- Sector A2 -->
+                <rect x="326" y="64" width="214" height="114" fill="url(#carStalls)" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/>
+                <text x="334" y="80" class="bp-sector-tag">SECTOR A2</text>
+                <!-- Sector B1 -->
+                <rect x="70" y="212" width="224" height="110" fill="url(#carStalls)" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/>
+                <text x="78" y="228" class="bp-sector-tag">SECTOR B1</text>
+                <!-- Sector B2 -->
+                <rect x="326" y="212" width="214" height="110" fill="url(#carStalls)" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/>
+                <text x="334" y="228" class="bp-sector-tag">SECTOR B2</text>
+
+                <g transform="translate(310, 195)" class="bp-pin">
+                  <circle r="16" fill="#090B0F" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text y="4" text-anchor="middle" class="bp-pin-num">01</text>
+                </g>
+              </g>
+
+              <!-- ZONE 02: ADMIN BUILDING (15 OFFICES) -->
+              <g class="bp-zone" data-zone="1">
+                <rect x="64" y="366" width="444" height="138" rx="3" class="bp-zone-box"/>
+                <!-- Main Building Footprint -->
+                <rect x="92" y="388" width="268" height="84" fill="#171C26" stroke="#FFFFFF" stroke-width="1.6"/>
+                <!-- Office Grid Modules -->
+                <path d="M 92,418 L 360,418 M 92,442 L 360,442 M 136,388 L 136,418 M 180,388 L 180,418 M 224,388 L 224,418 M 268,388 L 268,418 M 312,388 L 312,418 M 136,442 L 136,472 M 180,442 L 180,472 M 224,442 L 224,472 M 268,442 L 268,472 M 312,442 L 312,472"
+                      stroke="rgba(255,255,255,0.28)" stroke-width="0.9"/>
+                <text x="226" y="434" text-anchor="middle" class="bp-label-mono">ADMIN HQ · 15 OFFICES</text>
+                <!-- Guest Parking -->
+                <rect x="380" y="388" width="110" height="84" fill="url(#carStalls)" stroke="rgba(255,255,255,0.26)" stroke-width="1"/>
+
+                <g transform="translate(92, 388)" class="bp-pin">
+                  <circle r="16" fill="#090B0F" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text y="4" text-anchor="middle" class="bp-pin-num">02</text>
+                </g>
+              </g>
+
+              <!-- ZONE 03: CUSTOMS CHECKPOINT & CARRIERS -->
+              <g class="bp-zone" data-zone="2">
+                <rect x="576" y="366" width="366" height="148" rx="3" class="bp-zone-box"/>
+                <!-- Gate Canopy -->
+                <rect x="614" y="416" width="210" height="44" fill="#171C26" stroke="#FFFFFF" stroke-width="1.6"/>
+                <text x="719" y="442" text-anchor="middle" class="bp-label-mono">CUSTOMS GATE · 4 LANES</text>
+                <!-- Carrier Trucks -->
+                <rect x="646" y="378" width="18" height="32" rx="2" fill="#FFFFFF" fill-opacity="0.78"/>
+                <rect x="692" y="378" width="18" height="32" rx="2" fill="#FFFFFF" fill-opacity="0.78"/>
+                <rect x="768" y="468" width="18" height="34" rx="2" fill="#D13426"/>
+                <rect x="812" y="468" width="18" height="34" rx="2" fill="#D13426"/>
+                <!-- Control Booth -->
+                <rect x="852" y="410" width="64" height="56" fill="#171C26" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <text x="884" y="442" text-anchor="middle" class="bp-sector-tag">KPP</text>
+
+                <g transform="translate(614, 416)" class="bp-pin">
+                  <circle r="16" fill="#090B0F" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text y="4" text-anchor="middle" class="bp-pin-num">03</text>
+                </g>
+              </g>
+
+              <!-- ZONE 04: VIN INSPECTION & DISPATCH -->
+              <g class="bp-zone" data-zone="3">
+                <rect x="576" y="50" width="366" height="284" rx="3" class="bp-zone-box"/>
+                <!-- Inspection Pavilion -->
+                <rect x="604" y="72" width="170" height="108" fill="#171C26" stroke="#FFFFFF" stroke-width="1.6"/>
+                <line x1="604" y1="108" x2="774" y2="108" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+                <line x1="604" y1="144" x2="774" y2="144" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+                <text x="689" y="130" text-anchor="middle" class="bp-label-mono">VIN &amp; 4K STUDIO</text>
+                <!-- Dispatch Staging Lot -->
+                <rect x="794" y="72" width="130" height="240" fill="url(#carStalls)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+                <rect x="604" y="200" width="170" height="112" fill="url(#carStalls)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+                <text x="614" y="218" class="bp-sector-tag">DISPATCH READY</text>
+
+                <g transform="translate(604, 72)" class="bp-pin">
+                  <circle r="16" fill="#090B0F" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text y="4" text-anchor="middle" class="bp-pin-num">04</text>
+                </g>
+              </g>
+
+              <!-- Scale & Compass -->
+              <g transform="translate(918, 66)">
+                <circle r="14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                <path d="M 0,-10 L 3.5,2 L 0,-1 L -3.5,2 Z" fill="#FFFFFF"/>
+                <text y="-17" text-anchor="middle" class="bp-sector-tag">N</text>
+              </g>
+              <g transform="translate(56, 606)">
+                <line x1="0" y1="0" x2="100" y2="0" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                <line x1="0" y1="-4" x2="0" y2="4" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                <line x1="100" y1="-4" x2="100" y2="4" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                <text x="110" y="4" class="bp-sector-tag">100 M</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="zones-panel">
+            <div class="zone-tabs">
+              <button type="button" class="zone-tab is-active" data-zone="0">
+                <span class="zt-num">01</span>
+                <span class="zt-title" data-zone-title="0">Зона СВХ · Сектора A1–B4</span>
+              </button>
+              <button type="button" class="zone-tab" data-zone="1">
+                <span class="zt-num">02</span>
+                <span class="zt-title" data-zone-title="1">Административный корпус</span>
+              </button>
+              <button type="button" class="zone-tab" data-zone="2">
+                <span class="zt-num">03</span>
+                <span class="zt-title" data-zone-title="2">Таможенный КПП и автовозы</span>
+              </button>
+              <button type="button" class="zone-tab" data-zone="3">
+                <span class="zt-num">04</span>
+                <span class="zt-title" data-zone-title="3">Зона осмотра, брокеров и VIN</span>
+              </button>
+            </div>
+
+            <div class="zone-detail">
+              <div class="zone-metrics" id="zoneMetrics">
+                <span class="z-metric" id="zoneMetric0">1 000–3 000 мест</span>
+                <span class="z-metric" id="zoneMetric1">Охрана и учёт 24/7</span>
+              </div>
+              <div class="zone-detail-title" id="zoneDetailTitle">Зона СВХ · Сектора A1–B4</div>
+              <p class="zone-detail-desc" id="zoneDetailDesc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEAL ARCHITECTURE (LIGHT EDITORIAL) -->
+    <section id="model" class="section-light model-section">
+      <div class="container">
+        <div class="model-intro">
+          <h2 class="section-title-dark" data-i18n="model.title">Архитектура сделки</h2>
+          <p class="model-sub" data-i18n="model.subtitle"></p>
+        </div>
+
+        <div class="editorial-cols">
+          <div class="ed-col">
+            <div class="ed-tag" data-side-tag="0">Поставщикам из Китая</div>
+            <h3 data-side-title="0">Запас ближе к покупателю</h3>
+            <p data-side-text="0"></p>
+          </div>
+          <div class="ed-col">
+            <div class="ed-tag" data-side-tag="1">Автосалонам в России</div>
+            <h3 data-side-title="1">Живое наличие по фото, видео и VIN</h3>
+            <p data-side-text="1"></p>
+          </div>
+          <div class="ed-col">
+            <div class="ed-tag" data-side-tag="2">Оператор ОсОО «ТПК Курсинвест»</div>
+            <h3 data-side-title="2">Регламент, документы и перевозчики</h3>
+            <p data-side-text="2"></p>
+          </div>
+        </div>
+
+        <div class="steps-block">
+          <h3 class="steps-heading" data-i18n="model.stepsTitle">Четыре шага от завоза до автосалона</h3>
+          <div class="steps-table">
+            <div class="step-row">
+              <span class="sr-num">01</span>
+              <span class="sr-title" data-step-title="0">Партия и офис</span>
+              <span class="sr-desc" data-step-text="0"></span>
+            </div>
+            <div class="step-row">
+              <span class="sr-num">02</span>
+              <span class="sr-title" data-step-title="1">Завоз на СВХ</span>
+              <span class="sr-desc" data-step-text="1"></span>
+            </div>
+            <div class="step-row">
+              <span class="sr-num">03</span>
+              <span class="sr-title" data-step-title="2">Отбор по VIN и сделка</span>
+              <span class="sr-desc" data-step-text="2"></span>
+            </div>
+            <div class="step-row">
+              <span class="sr-num">04</span>
+              <span class="sr-title" data-step-title="3">Отгрузка по РФ</span>
+              <span class="sr-desc" data-step-text="3"></span>
+            </div>
+          </div>
+
+          <div class="cond-wrap">
+            <button type="button" class="cond-trigger" id="condBtn" aria-expanded="false" aria-controls="condPanel">
+              <span data-i18n="model.conditionsToggle">Регламент размещения на терминале</span>
+              <span class="cond-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="cond-panel" id="condPanel" hidden>
+              <div class="editorial-cols cond-cols">
+                <div class="ed-col">
+                  <h4 data-cond-title="0">Территория и режим СВХ</h4>
+                  <p data-cond-text="0"></p>
+                </div>
+                <div class="ed-col">
+                  <h4 data-cond-title="1">Офис и регламент учёта</h4>
+                  <p data-cond-text="1"></p>
+                </div>
+                <div class="ed-col">
+                  <h4 data-cond-title="2">Аккредитация перевозчиков</h4>
+                  <p data-cond-text="2"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS & REQUISITES -->
+    <section id="contacts" class="section-dark contacts-section">
+      <div class="container">
+        <div class="contacts-top">
+          <div>
+            <h2 class="section-title-light" data-i18n="contacts.title">Контакты и реквизиты</h2>
+            <p class="contacts-sub" data-i18n="contacts.subtitle"></p>
+            <p class="contacts-op" data-i18n="contacts.operatorNote"></p>
+          </div>
+          <a href="assets/kurs-hub-requisites.pdf" target="_blank" rel="noopener" class="btn btn-light" data-i18n="contacts.reqsBtn">Скачать карточку реквизитов (PDF)</a>
+        </div>
+
+        <div class="contacts-cols">
+          <div class="c-col">
+            <div class="c-head">
+              <h3 data-contact-name="0">Руководитель проекта</h3>
+              <span data-contact-org="0">ОсОО «ТПК Курсинвест»</span>
+            </div>
+            <div class="c-row"><span data-contact-pl="0">Телефон</span><span class="c-mono" data-contact-phone="0">+7 (___) ___-__-__</span></div>
+            <div class="c-row"><span data-contact-wl="0">WhatsApp</span><span class="c-mono" data-contact-wa="0">По запросу</span></div>
+            <div class="c-row"><span data-contact-tl="0">Telegram</span><span class="c-mono" data-contact-tg="0">@kurs_hub_lead</span></div>
+          </div>
+
+          <div class="c-col">
+            <div class="c-head">
+              <h3 data-contact-name="1">Операционный отдел</h3>
+              <span data-contact-org="1">Логистика и размещение на СВХ</span>
+            </div>
+            <div class="c-row"><span data-contact-pl="1">Телефон</span><span class="c-mono" data-contact-phone="1">+7 (___) ___-__-__</span></div>
+            <div class="c-row"><span data-contact-wl="1">WhatsApp</span><span class="c-mono" data-contact-wa="1">По запросу</span></div>
+            <div class="c-row"><span data-contact-tl="1">Telegram</span><span class="c-mono" data-contact-tg="1">@kurs_hub_ops</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© KURS HUB · ОсОО «ТПК Курсинвест» · 2026</span>
+      <span class="footer-disc" data-i18n="footer.disclaimer">Таскала — Озинки · Граница Казахстан — Россия</span>
+      <button type="button" class="motion-link" id="motionToggleBtn" data-i18n="footer.pauseMotion">Пауза анимаций</button>
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN VECTOR LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-bar">
+      <span class="lightbox-title" id="lightboxTitle" data-i18n="modal.title">Схема терминала KURS HUB</span>
+      <div class="lightbox-actions">
+        <button type="button" class="ctrl-btn" id="lbZoomOut" data-i18n="modal.zoomOut">Отдалить</button>
+        <button type="button" class="ctrl-btn" id="lbZoomIn" data-i18n="modal.zoomIn">Приблизить</button>
+        <button type="button" class="ctrl-btn" id="lbReset" data-i18n="modal.reset">Сбросить</button>
+        <button type="button" class="ctrl-btn" id="lbClose" data-i18n="modal.close">Закрыть</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lbStage">
+      <div class="lightbox-canvas" id="lbCanvas"></div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
